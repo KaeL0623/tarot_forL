@@ -1,0 +1,258 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #05020a;
+    color: #e6d5a1;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+    perspective: 1500px;
+}
+
+#stars {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                      radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+                      radial-gradient(2px 2px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+                      radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0));
+    background-size: 200px 200px;
+    opacity: 0.2;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hidden { display: none !important; }
+
+/* Tipografia e Botões */
+.mystic-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #d4af37;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    margin-bottom: 10px;
+}
+
+.mystic-subtitle {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    opacity: 0.8;
+    margin-bottom: 40px;
+}
+
+.mystic-btn {
+    background: linear-gradient(45deg, #1a0b2e, #0d0518);
+    border: 2px solid #d4af37;
+    color: #d4af37;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.mystic-btn:hover {
+    background: #d4af37;
+    color: #05020a;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+}
+
+/* Mesa de Leitura */
+#deck-screen {
+    text-align: center;
+    z-index: 10;
+    padding: 20px;
+}
+
+.mesa-leitura {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    z-index: 10;
+    padding: 40px 20px;
+}
+
+.fase-title {
+    color: #d4af37;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    animation: fadeIn 2s ease;
+}
+
+/* Distribuição das Cartas */
+.cards-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+/* A CARTA 3D E O PARALLAX */
+.card-container {
+    width: clamp(280px, 80vw, 320px);
+    height: clamp(450px, 120vw, 500px);
+    perspective: 1200px;
+    /* Animação inicial de distribuir as cartas */
+    opacity: 0;
+    transform: translateY(50px) scale(0.8);
+    animation: slideUp 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); /* Suaviza o retorno do mouse */
+    transform-style: preserve-3d;
+    cursor: pointer;
+    /* Variáveis do JavaScript para o Parallax */
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+/* O CLIQUE VIRA A CARTA */
+.card-inner.is-flipped {
+    transform: rotateY(180deg) translateZ(50px) scale(1.05) !important;
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    border: 2px solid #d4af37;
+    background: linear-gradient(145deg, #1a0b2e, #0d0518);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset 0 0 15px rgba(212, 175, 55, 0.1);
+    overflow: hidden;
+}
+
+/* Efeito Holográfico de Luz (Apenas na Frente) */
+.holographic .glare {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(212, 175, 55, 0.4) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 5;
+    mix-blend-mode: screen;
+}
+
+.card-container:hover .glare {
+    opacity: 1;
+}
+
+/* Frente da Carta */
+.card-front {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 L90 50 L50 90 L10 50 Z" fill="none" stroke="rgba(212, 175, 55, 0.1)" stroke-width="2"/></svg>');
+    background-position: center;
+    background-size: 80%;
+    background-repeat: no-repeat;
+}
+
+.arcana-number {
+    font-size: 2rem;
+    color: #d4af37;
+    margin-bottom: 15px;
+    z-index: 10;
+}
+
+.arcana-name {
+    font-size: clamp(1.5rem, 5vw, 2.2rem); /* Agora diminui um pouco se o nome for grande */
+    font-weight: bold;
+    text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    z-index: 10;
+    text-align: center; /* Centraliza nomes que quebram linha */
+    line-height: 1.1; /* Deixa as linhas mais baixinhas e unidas */
+}
+
+/* Verso da Carta (O Poema) */
+.card-back {
+    transform: rotateY(180deg);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.back-title {
+    color: #d4af37;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    padding-bottom: 5px;
+    width: 80%;
+    text-align: center;
+}
+
+.poem-text {
+    color: #e6d5a1;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    line-height: 1.6;
+    text-align: justify;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.poem-text p {
+    margin-bottom: 12px;
+}
+
+.poem-text::-webkit-scrollbar { width: 4px; }
+.poem-text::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 4px; }
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#btn-next-act2 { margin-top: 20px; }
+
+/* Mensagem Final do Ato 3 */
+#final-message {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 80px;
+    animation: fadeIn 3s ease forwards;
+}
+
+.final-title {
+    color: #d4af37;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.8), 0 0 40px rgba(212, 175, 55, 0.4);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.final-subtitle {
+    color: #e6d5a1;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-style: italic;
+    opacity: 0.9;
+}

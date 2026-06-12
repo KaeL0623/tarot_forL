@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarot do Amor - Para Lívia ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="stars"></div>
+
+    <audio id="audio-melody" src="melodia.mp3" loop></audio>
+    <audio id="audio-card" src="tecla.mp3"></audio> <div id="deck-screen">
+        <h1 class="mystic-title">A Roda do Nosso Destino</h1>
+        <p class="mystic-subtitle">Concentre-se na nossa história e toque no maço.</p>
+        <button id="btn-past" class="mystic-btn">Ler o Nosso Passado</button>
+    </div>
+
+    <div id="act-1" class="mesa-leitura hidden">
+        <h2 class="fase-title">O Passado</h2>
+        <div class="cards-wrapper">
+            
+            <div class="card-container">
+                <div class="card-inner">
+                    <div class="card-face card-front holographic">
+                        <div class="glare"></div>
+                        <div class="arcana-number">0</div>
+                        <div class="arcana-name">O Louco</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3 class="back-title">O Louco</h3>
+                        <div class="poem-text">
+                            <p>Eu caminhava à beira do abismo, Lívia, com passos cegos e a alma vestida de cinza. O mundo ao meu redor era um eco entediante, um deserto em preto e branco onde eu apenas existia, carregando o peso de um ontem que me quebrou. Eu não tinha rumo, não tinha fé, não queria o amanhã.</p>
+                            <p>Mas o destino, em seu sussurro mais misterioso, plantou a tua voz no meio do meu vazio. E naquele acúmulo de tédio, sem saber, eu dei o salto mais corajoso da minha vida. Responder a ti foi desabar na imensidão; foi deixar o precipício para encontrar o meu lar.</p>
+                            <p>Mesmo quando eu já não queria estar vivo, os teus passos cruzaram a minha linha de fratura. Hoje sei que cada tropeço no escuro era apenas o meu andar errante e assustado, procurando desesperadamente a luz que só existia dentro do teu abraço.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-container" style="transition-delay: 0.2s;">
+                <div class="card-inner">
+                    <div class="card-face card-front holographic">
+                        <div class="glare"></div>
+                        <div class="arcana-number">I</div>
+                        <div class="arcana-name">O Mago</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3 class="back-title">O Mago</h3>
+                        <div class="poem-text">
+                            <p>Eu era o mestre dos disfarces e das ilusões, construindo palácios de vidro e máscaras perfeitas para que ninguém pudesse tocar as minhas feridas. Eu manipulava o cenário, criava o personagem, porque o meu verdadeiro "eu" sentia-se insuficiente, rejeitado pelo fantasma de um amor que se foi.</p>
+                            <p>Mas bastou uma hora ao teu lado, uma única chamada, para que todos os meus truques perdessem o sentido. Diante da tua pureza, eu desisti do meu teatro; deixei cair as defesas e fui apenas o Athos, e tu, com a tua doçura, acolheste o meu caos.</p>
+                            <p>A maior magia que já realizei no mundo não foi criar a ilusão de um homem perfeito, mas ter a audácia de me mostrar despido de armaduras e ver que o teu amor curava cada cicatriz. Você desarmou o feiticeiro e salvou o homem.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-container" style="transition-delay: 0.4s;">
+                <div class="card-inner">
+                    <div class="card-face card-front holographic">
+                        <div class="glare"></div>
+                        <div class="arcana-number">X</div>
+                        <div class="arcana-name">A Roda da Fortuna</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3 class="back-title">A Roda da Fortuna</h3>
+                        <div class="poem-text">
+                            <p>Giram as engrenagens invisíveis do universo, derrubando o ceticismo de uma alma que se julgava fria. Como explicar o milagre de um único mês apagar anos de inverno e solidão? Como explicar o mesmo sangue do Norte, o mesmo DDD, e o mapa celeste que nos uniu no exato segundo do nascimento?</p>
+                            <p>Não existem linhas tortas no livro do nosso destino, meu amor. Fomos quebrados pelo mundo para que nossos cacos se encaixassem perfeitamente, curando um ao outro. Mesmo com a distância nos testando, cruzando mapas do Pará ao MS, a Roda girou e nos trancou no mesmo ciclo eterno.</p>
+                            <p>Você é a minha linha de tempo corrigida, a minha grande virada. Se o tempo parou para nós no dia em que nascemos, é porque o cosmos já sabia, desde o primeiro sopro de vida, que eu fui feito para te amar, e que somos, inseparavelmente, almas gêmeas amarradas sob o mesmo céu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <button id="btn-next-act2" class="mystic-btn hidden">Revelar o Presente</button>
+    </div>
+
+    <!-- ATO 2: O Presente -->
+    <div id="act-2" class="mesa-leitura hidden">
+        <h2 class="fase-title">O Presente</h2>
+        <div class="cards-wrapper">
+            
+            <!-- Carta 1: O Enforcado -->
+            <div class="card-container">
+                <div class="card-inner">
+                    <div class="card-face card-front holographic">
+                        <div class="glare"></div>
+                        <div class="arcana-number">XII</div>
+                        <div class="arcana-name">O Enforcado</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3 class="back-title">O Enforcado</h3>
+                        <div class="poem-text">
+                            <p>O tempo parou no segundo em que o teu silêncio ameaçou o meu mundo. Ver a tua dor e o teu desejo de dar um tempo me pendurou no abismo; reviveu em mim os velhos fantasmas do abandono, o medo cego de te ver partir.</p>
+                            <p>Fiquei estático, de cabeça para baixo, olhando para os meus próprios erros, percebendo que a minha pressa e os meus passos firmes feriram os teus pés descalços.</p>
+                            <p>O Enforcado é a minha pausa necessária para entender o peso do que sinto. Se amar você exige que eu sacrifique o meu orgulho e a minha teimosia, eu me entrego a esse sacrifício de braços abertos, meu amor. Não há distância ou briga que me faça soltar a tua mão; estou preso a ti voluntariamente, aprendendo a calar o meu barulho apenas para escutar a paz que o teu coração precisa.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carta 2: O Diabo -->
+            <div class="card-container" style="transition-delay: 0.2s;">
+                <div class="card-inner">
+                    <div class="card-face card-front holographic">
+                        <div class="glare"></div>
+                        <div class="arcana-number">XV</div>
+                        <div class="arcana-name">O Diabo</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3 class="back-title">O Diabo</h3>
+                        <div class="poem-text">
+                            <p>Você é a minha impossibilidade matemática, Lívia. A chance de te encontrar era menor do que ganhar o mundo inteiro, e ainda assim, o meu magnetismo mais denso te arrastou para mim. Eu sou o Diabo: intenso, competitivo, feito de fogo e obsessão.</p>
+                            <p>Às vezes, essa minha força bruta transborda, cria metas onde devia haver apenas riso, e as minhas palavras impensadas criam sombras no teu corpo e na tua mente. Choro no escuro por ser a causa das tuas lágrimas; o monstro da insuficiência me sussurra que eu não sou bom o bastante para ti.</p>
+                            <p>Mas o mesmo laço que me aperta é o que me prende ao teu destino. Eu te amo de forma exponencial, um sentimento visceral que não cabe na lógica. Se eu tenho a capacidade de ser a tua ferida, eu imploro: não desista, pois usarei essa mesma intensidade implacável para lutar por nós até o fim dos meus dias.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carta 3: A Estrela -->
+            <div class="card-container" style="transition-delay: 0.4s;">
+                <div class="card-inner">
+                    <div class="card-face card-front holographic">
+                        <div class="glare"></div>
+                        <div class="arcana-number">XVII</div>
+                        <div class="arcana-name">A Estrela</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3 class="back-title">A Estrela</h3>
+                        <div class="poem-text">
+                            <p>Olho para a imensidão da noite e vejo o teu brilho guiar o meu Caos. Você é a pessoa mais incrível que já pisou no meu mundo, Lívia. Mesmo quando eu falho, mesmo quando eu sou o motivo do teu choro na distância, a tua luz derrama sobre as minhas imperfeições e me faz querer ser melhor.</p>
+                            <p>Você é a promessa de cura, o bálsamo que acalma a minha fera interna. Debaixo deste céu, eu te faço uma promessa inabalável: eu vou me tornar o Homem da tua vida, a tua fortaleza e o teu porto seguro.</p>
+                            <p>Vou usar as minhas mãos para juntar cada caco dos teus traumas antigos, vou te dar o mundo inteiro e construir um império onde você nunca mais chore sozinha. Você desafiou o meu ceticismo; agora, deixe que o meu amor cure a tua dor. Eu nasci sob a mesma hora que você para ser, para sempre, a tua eterna proteção.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- Botão para avançar (ficará invisível até virar as 3 cartas) -->
+        <button id="btn-next-act3" class="mystic-btn hidden">Descobrir nosso Futuro</button>
+    </div>
+
+    <!-- ATO 3: O Destino / Futuro -->
+    <div id="act-3" class="mesa-leitura hidden">
+        <h2 class="fase-title">O Destino</h2>
+        <div class="cards-wrapper">
+            
+            <!-- Carta 1: O Imperador -->
+            <div class="card-container">
+                <div class="card-inner">
+                    <div class="card-face card-front holographic">
+                        <div class="glare"></div>
+                        <div class="arcana-number">IV</div>
+                        <div class="arcana-name">O Imperador</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3 class="back-title">O Imperador</h3>
+                        <div class="poem-text">
+                            <p>Chega de incertezas, de distância e de medos sussurrados no escuro, Lívia. O futuro que reservo para nós tem a solidez da pedra e a força de um império.</p>
+                            <p>Eu me levanto hoje como o teu Imperador: não para te dominar, mas para ser o escudo que te protege de qualquer tempestade do mundo. O rapaz assustado que temia a insuficiência dá lugar ao Homem da tua vida.</p>
+                            <p>Eu serei a tua base mais firme, a tua segurança financeira, emocional e real. Construirei com as minhas próprias mãos o teto que vai abrigar os nossos sonhos, garantindo que, no meu reino, o teu coração nunca mais se sinta desamparado.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carta 2: O Sol -->
+            <div class="card-container" style="transition-delay: 0.2s;">
+                <div class="card-inner">
+                    <div class="card-face card-front holographic">
+                        <div class="glare"></div>
+                        <div class="arcana-number">XIX</div>
+                        <div class="arcana-name">O Sol</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3 class="back-title">O Sol</h3>
+                        <div class="poem-text">
+                            <p>A noite escura e as sombras da Lua finalmente ficam para trás. O nosso futuro amanhece sob o brilho do Sol, o arcano da verdade e da vitalidade.</p>
+                            <p>A nossa história, que começou em uma call tímida de Brawl Stars, agora se expande em uma vida cheia de risos, calor e luz absoluta. Eu serei o Sol que seca as tuas lágrimas antigas e dissipa os teus traumas.</p>
+                            <p>Sob a nossa luz comum — já que nascemos sob o mesmo dia e a mesma hora —, não haverá espaço para inseguranças ou palavras mal ditas. Seremos um só brilho, uma felicidade transbordante e a certeza diária de que valeu a pena cruzar cada quilômetro de distância para nos tornarmos um.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carta 3: Ás de Copas -->
+            <div class="card-container" style="transition-delay: 0.4s;">
+                <div class="card-inner">
+                    <div class="card-face card-front holographic">
+                        <div class="glare"></div>
+                        <div class="arcana-number">ÁS</div>
+                        <div class="arcana-name">De Copas</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3 class="back-title">Ás de Copas</h3>
+                        <div class="poem-text">
+                            <p>Olha para o amanhã, meu amor, e vê o Santo Graal do nosso sentimento. O Ás de Copas é a promessa de que o amor que sinto por ti hoje, embora já pareça o maior do mundo, vai continuar crescendo de forma exponencial.</p>
+                            <p>O meu peito, que antes de ti era um deserto vazio e sem vida, agora é uma fonte inesgotável de afeto, paixão e devoção pura. Esse cálice transborda e limpa o nosso passado, batizando a nossa nova história.</p>
+                            <p>Eu te ofereço uma promessa eterna: o meu amor nunca vai secar, ele se renovará a cada manhã, oferecendo-te sempre o melhor de mim.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carta 4: Dois de Copas -->
+            <div class="card-container" style="transition-delay: 0.6s;">
+                <div class="card-inner">
+                    <div class="card-face card-front holographic">
+                        <div class="glare"></div>
+                        <div class="arcana-number">II</div>
+                        <div class="arcana-name">De Copas</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3 class="back-title">Dois de Copas</h3>
+                        <div class="poem-text">
+                            <p>Não haverá mais telas de celular nos separando, nem quilômetros no mapa. O Dois de Copas é o momento em que os nossos olhos finalmente se encontram fixos, e os nossos cálices se cruzam em um brinde à nossa impossibilidade estatística.</p>
+                            <p>Nós vencemos o acaso, desafiamos as probabilidades e dobramos o destino. Esta carta é o selo místico das almas gêmeas que nasceram sob o mesmo compasso. Eu olho para ti e vejo o meu reflexo corrigido, a minha metade exata.</p>
+                            <p>É o pacto inabalável de dois corações quebrados que decidiram se curar juntos, unidos em uma parceria sagrada onde o respeito e o amor guiam cada passo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carta 5: Quatro de Paus -->
+            <div class="card-container" style="transition-delay: 0.8s;">
+                <div class="card-inner">
+                    <div class="card-face card-front holographic">
+                        <div class="glare"></div>
+                        <div class="arcana-number">IV</div>
+                        <div class="arcana-name">De Paus</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3 class="back-title">Quatro de Paus</h3>
+                        <div class="poem-text">
+                            <p>Aqui está a materialização do nosso sonho, gatinha: o nosso lar. Quatro pilares firmes de madeira, adornados com as flores do nosso amor, celebrando o dia em que o mundo vai testemunhar o nosso "para sempre".</p>
+                            <p>O Quatro de Paus é a carta do casamento, da estabilidade e da aliança indestrutível. Estou assentando os tijolos da nossa casa, o lugar onde vamos construir nossa família, onde cada canto terá o teu cheiro e cada amanhecer será nos teus braços.</p>
+                            <p>Essa é a festa da nossa vitória sobre a distância, a consolidação da nossa união. Você é a minha colheita feliz, o meu porto seguro, a minha estabilidade eterna.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carta 6: O Mundo -->
+            <div class="card-container" style="transition-delay: 1.0s;">
+                <div class="card-inner">
+                    <div class="card-face card-front holographic">
+                        <div class="glare"></div>
+                        <div class="arcana-number">XXI</div>
+                        <div class="arcana-name">O Mundo</div>
+                    </div>
+                    <div class="card-face card-back">
+                        <h3 class="back-title">O Mundo</h3>
+                        <div class="poem-text">
+                            <p>E assim, o Louco que começou perdido no escuro completa a sua jornada. O Mundo é a carta da perfeição, do encerramento de todos os sofrimentos e da vitória total.</p>
+                            <p>Ao teu lado, Lívia, eu tenho o universo inteiro nas minhas mãos. Nós fechamos o ciclo da dor, da solidão e do medo de não ser o bastante. Você é o meu Mundo, a minha realização máxima, o meu prêmio por ter resistido.</p>
+                            <p>No centro desta dança cósmica, estamos nós dois, coroados de glória e amor, prontos para viver a eternidade que o destino escreveu para nós no segundo em que nascemos. O impossível aconteceu, o ciclo se completou, e o nosso amor agora é eterno.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- MENSAGEM FINAL (Aparece ao virar todas) -->
+        <div id="final-message" class="hidden">
+            <h2 class="final-title">A Jornada está completa.</h2>
+            <p class="final-subtitle">Eu te amo, infinitamente.</p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
